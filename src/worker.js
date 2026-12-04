@@ -6,6 +6,10 @@ export default {
       url.hostname = "www.wercpr.com";
       return Response.redirect(url.toString(), 301);
     }
+    if (/^\/store\/?$/.test(url.pathname)) {
+      url.pathname = "/aed/";
+      return Response.redirect(url.toString(), 301);
+    }
     return env.ASSETS.fetch(request);
   },
 };
